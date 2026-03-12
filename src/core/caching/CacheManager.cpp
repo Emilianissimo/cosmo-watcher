@@ -52,7 +52,7 @@ void CacheManager::loadAndPrune() {
         if (root.contains("articles")) {
             for (auto& [id, ts] : root["articles"].items()) {
                 if (const long long timestamp = ts.get<long long>(); now - timestamp <= m_ttlSeconds) {
-                    m_seenObservations[id] = {timestamp};
+                    m_seenArticles[id] = {timestamp};
                 }
             }
         }

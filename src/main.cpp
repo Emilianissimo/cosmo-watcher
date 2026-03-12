@@ -51,6 +51,7 @@ void initiate_tray_menu(QApplication &app, const QQmlApplicationEngine &qmlEngin
 }
 
 int main(int argc, char *argv[]) {
+    qputenv("QT_QUICK_CONTROLS_STYLE", "Basic");
     QApplication app(argc, argv);
     QApplication::setWindowIcon(QIcon(":/qt/qml/CosmoWatcher/assets/logo.png"));
     QApplication::setQuitOnLastWindowClosed(false);
