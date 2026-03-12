@@ -10,11 +10,13 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-if (APPLE)
-set(CMAKE_PREFIX_PATH "/Users/emilerofeevskiy/Qt/6.9.0/macos" ${CMAKE_PREFIX_PATH})
+if (WIN32)
+    set(CMAKE_PREFIX_PATH "C:/msys64/ucrt64")
 endif()
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network Concurrent Qml Quick)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network Concurrent)
+qt_policy(SET QTP0001 NEW)
+qt_policy(SET QTP0004 NEW)
 
 include(FetchContent)
 
@@ -26,9 +28,9 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(nlohmann_json)
 
 FetchContent_Declare(
-        pugixml
-        GIT_REPOSITORY https://github.com/zeux/pugixml.git
-        GIT_TAG v1.14
+    pugixml
+    GIT_REPOSITORY https://github.com/zeux/pugixml.git
+    GIT_TAG v1.14
 )
 set(CMAKE_WARN_DEPRECATED OFF)
 FetchContent_MakeAvailable(pugixml)
@@ -37,20 +39,34 @@ set(CMAKE_WARN_DEPRECATED ON)
 add_compile_definitions(PROJECT_ROOT="${CMAKE_SOURCE_DIR}")
 
 file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS
-        src/*.cpp
+    ${PROJECT_ROOT}/src/*.cpp
 )
 
 add_executable(${PROJECT_NAME} WIN32 MACOSX_BUNDLE ${APP_SOURCES})
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
-        Qt6::Core
-        Qt6::Gui
-        Qt6::Widgets
-        Qt6::Network
-        Qt6::Concurrent
-        nlohmann_json::nlohmann_json
-        pugixml
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Widgets
+    Qt6::Network
+    Qt6::Concurrent
+    Qt6::Qml
+    Qt6::Quick
+    nlohmann_json::nlohmann_json
+    pugixml
 )
+
+qt_add_qml_module(${PROJECT_NAME}
+    URI CosmoWatcher
+    VERSION 1.0
+    QML_FILES
+        src/ui/qml/main.qml
+)
+
+ qt_add_resources(${PROJECT_NAME} "images"
+     PREFIX "/images"
+     FILES "assets/logo.png"
+ )
 
 if(MSVC)
     target_compile_options(${PROJECT_NAME} PRIVATE /W4 /WX)
