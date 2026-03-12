@@ -6,8 +6,7 @@
 #define COSMOWATCHER_OBSERVATIONMODEL_H
 
 #include <QAbstractListModel>
-
-#include "../../core/dto/JwstObesrvationDTO.h"
+#include "../../core/dto/JwstObservationDTO.h"
 
 class ObservationModel final : public QAbstractListModel
 {
@@ -25,9 +24,9 @@ public:
 
     explicit ObservationModel(QObject *parent = nullptr);
 
-    int rowCount(const QModelIndex &index) const override;
-    QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
-    QHash<int, QByteArray> roleNames() const override;
+    [[nodiscard]] int rowCount(const QModelIndex &index) const override;
+    [[nodiscard]] QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
+    [[nodiscard]] QHash<int, QByteArray> roleNames() const override;
 
     void update(const std::vector<JwstObservationDTO> &newObservations);
 

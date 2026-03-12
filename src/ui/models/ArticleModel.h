@@ -23,9 +23,9 @@ public:
 
     explicit ArticleModel(QObject *parent = nullptr);
 
-    int rowCount(const QModelIndex &index) const override;
-    QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
-    QHash<int, QByteArray> roleNames() const override;
+    [[nodiscard]] int rowCount(const QModelIndex &index) const override;
+    [[nodiscard]] QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
+    [[nodiscard]] QHash<int, QByteArray> roleNames() const override;
 
     void update(const std::vector<ArticleDTO> &newArticles);
 

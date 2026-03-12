@@ -5,7 +5,7 @@
 #ifndef COSMOWATCHER_CACHEMANAGER_H
 #define COSMOWATCHER_CACHEMANAGER_H
 #include "../dto/ArticleDTO.h"
-#include "../dto/JwstObesrvationDTO.h"
+#include "../dto/JwstObservationDTO.h"
 
 #include <QString>
 

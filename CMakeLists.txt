@@ -36,13 +36,22 @@ set(CMAKE_WARN_DEPRECATED OFF)
 FetchContent_MakeAvailable(pugixml)
 set(CMAKE_WARN_DEPRECATED ON)
 
-add_compile_definitions(PROJECT_ROOT="${CMAKE_SOURCE_DIR}")
 
 file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS
-    ${PROJECT_ROOT}/src/*.cpp
+        src/main.cpp
+        src/core/Engine.cpp
+        src/core/caching/CacheManager.cpp
+        src/core/network/NetworkManager.cpp
+        src/core/network/RequestClient.cpp
+        src/core/parser/Parser.cpp
+        src/ui/models/ArticleModel.cpp
+        src/ui/models/ObservationModel.cpp
+        app.rc # icons
 )
 
-add_executable(${PROJECT_NAME} WIN32 MACOSX_BUNDLE ${APP_SOURCES})
+# To detach console log
+#add_executable(${PROJECT_NAME} WIN32 MACOSX_BUNDLE ${APP_SOURCES})
+add_executable(${PROJECT_NAME} ${APP_SOURCES})
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::Core

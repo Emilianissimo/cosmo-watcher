@@ -9,7 +9,7 @@
 #include <QString>
 
 #include "../dto/ArticleDTO.h"
-#include "../dto/JwstObesrvationDTO.h"
+#include "../dto/JwstObservationDTO.h"
 
 class NetworkManager final : public QObject {
     Q_OBJECT

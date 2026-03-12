@@ -11,9 +11,22 @@ RequestClient::RequestClient(QNetworkAccessManager* manager, QObject* parent)
     Q_ASSERT_X(m_manager != nullptr, "RequestClient", "Manager manager must not be nullptr");
 }
 
-QNetworkRequest RequestClient::buildRequest(const QUrl& url) {
+QNetworkRequest RequestClient::buildRequest(const QUrl& url) const
+{
     QNetworkRequest request(url);
     request.setHeader(QNetworkRequest::UserAgentHeader, "CosmoWatcher/1.0 (Contact: emilerofeevskiy.com)");
+    request.setAttribute(QNetworkRequest::Http2AllowedAttribute, false);
+    request.setRawHeader("Accept", "application/xml, application/json, */*");
+
+    if (url.host() == m_jwstHOST)
+    {
+        if (const QString apiKey = qEnvironmentVariable("JWST_API_KEY"); !apiKey.isEmpty())
+        {
+            request.setRawHeader("X-API-KEY", apiKey.toUtf8());
+        } else {
+            qWarning() << "CRITICAL: JWST_API_KEY environment variable is not set!";
+        }
+    }
     return request;
 }
 
@@ -29,7 +42,7 @@ void RequestClient::get(const QUrl& url) {
             return;
         }
 
-        if (int statusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt(); statusCode > 300) {
+        if (int statusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt(); statusCode < 300) {
             emit onSuccess(reply->readAll());
         } else {
             emit onError(QString("HTTP Error: %1. URL: %2")

@@ -14,7 +14,7 @@ int ObservationModel::rowCount(const QModelIndex &index) const
 
 QVariant ObservationModel::data(const QModelIndex &index, const int role) const
 {
-    if (index.isValid() || index.row() >= static_cast<int>(m_observations.size())) return QVariant();
+    if (!index.isValid() || index.row() >= static_cast<int>(m_observations.size())) return QVariant();
 
     const auto & [id, programId, observationId, details, imageUrl, fileType] = m_observations[index.row()];
 

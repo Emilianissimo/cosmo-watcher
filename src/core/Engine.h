@@ -4,12 +4,11 @@
 
 #ifndef COSMOWATCHER_ENGINE_H
 #define COSMOWATCHER_ENGINE_H
-#include <QObject>
 #include <QTimer>
 
 #include "caching/CacheManager.h"
 #include "dto/ArticleDTO.h"
-#include "dto/JwstObesrvationDTO.h"
+#include "dto/JwstObservationDTO.h"
 #include "network/NetworkManager.h"
 
 
@@ -26,6 +25,7 @@ signals:
     void newJwstObservationsReady(const std::vector<JwstObservationDTO>& observations);
 
     void statusUpdated(const QString& statusMsg);
+    void globalError(const QString& statusMsg);
 
 private slots:
     void onHeartbeatTick();

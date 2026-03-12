@@ -6,17 +6,54 @@
 #include <QMetaType>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QSystemTrayIcon>
+#include <QMenu>
+#include <QAction>
 
 #include "core/Engine.h"
 #include "core/dto/ArticleDTO.h"
-#include "core/dto/JwstObesrvationDTO.h"
+#include "core/dto/JwstObservationDTO.h"
 #include "ui/models/ArticleModel.h"
 #include "ui/models/ObservationModel.h"
 
 using namespace Qt::StringLiterals;
 
+void initiate_tray_menu(QApplication &app, const QQmlApplicationEngine &qmlEngine)
+{
+    QObject* rootWindow = qmlEngine.rootObjects().first();
+    auto* trayIcon = new QSystemTrayIcon(QIcon(":/images/assets/logo.png"), &app);  // NOLINT
+    trayIcon->setToolTip("CosmoWatcher");
+
+    auto* trayMenu = new QMenu();
+    QObject::connect(&app, &QCoreApplication::aboutToQuit, trayMenu, &QObject::deleteLater);
+    auto* toggleAction = new QAction("Show / Hide", trayMenu);
+    auto* quitAction = new QAction("Quit", trayMenu);
+
+    QObject::connect(toggleAction, &QAction::triggered, [rootWindow]() {
+        const bool isVisible = rootWindow->property("visible").toBool();
+        rootWindow->setProperty("visible", !isVisible);
+    });
+    QObject::connect(quitAction, &QAction::triggered, &app, &QCoreApplication::quit);
+
+    trayMenu->addAction(toggleAction);
+    trayMenu->addSeparator();
+    trayMenu->addAction(quitAction);
+    trayIcon->setContextMenu(trayMenu);
+
+    QObject::connect(trayIcon, &QSystemTrayIcon::activated, [rootWindow](const QSystemTrayIcon::ActivationReason reason) {
+        if (reason == QSystemTrayIcon::Trigger) {
+            const bool isVisible = rootWindow->property("visible").toBool();
+            rootWindow->setProperty("visible", !isVisible);
+        }
+    });
+
+    trayIcon->show();
+}
+
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
+    QApplication::setWindowIcon(QIcon(":/qt/qml/CosmoWatcher/assets/logo.png"));
+    QApplication::setQuitOnLastWindowClosed(false);
     // register custom DTO to share between threads
     qRegisterMetaType<std::vector<ArticleDTO>>("std::vector<ArticleDTO>");
     qRegisterMetaType<std::vector<JwstObservationDTO>>("std::vector<JwstObservationDTO>");
@@ -31,13 +68,27 @@ int main(int argc, char *argv[]) {
 
     QQmlApplicationEngine qmlEngine;
 
+    qmlEngine.rootContext()->setContextProperty("engine", &engine);
     qmlEngine.rootContext()->setContextProperty("arxivModel", &articleModel);
     qmlEngine.rootContext()->setContextProperty("observationModel", &observationModel);
 
-    const QUrl url(u"qrc:/CosmoWatcher/src/ui/qml/main.qml"_s);
+    // black box
+    QObject::connect(&qmlEngine, &QQmlApplicationEngine::objectCreationFailed,
+        &app, []() { QCoreApplication::exit(-1); },
+    Qt::QueuedConnection);
+
+    const QUrl url(u"qrc:/qt/qml/CosmoWatcher/src/ui/qml/main.qml"_s);
     qmlEngine.load(url);
+
+    if (qmlEngine.rootObjects().isEmpty()) {
+        qDebug() << "CRITICAL: No root objects loaded. Check your QML path or syntax.";
+        return -1;
+    }
+
+    // Tray menu/icon
+    initiate_tray_menu(app, qmlEngine);
 
     engine.start();
 
     return QApplication::exec();
-};
+}

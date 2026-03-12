@@ -14,7 +14,7 @@ int ArticleModel::rowCount(const QModelIndex &index) const
 
 QVariant ArticleModel::data(const QModelIndex &index, const int role) const
 {
-    if (index.isValid() || index.row() >= static_cast<int>(m_articles.size())) return QVariant();
+    if (!index.isValid() || index.row() >= static_cast<int>(m_articles.size())) return QVariant();
 
     const auto & [id, title, summary, published] = m_articles[index.row()];
 

@@ -24,6 +24,8 @@ Engine::Engine(QObject* parent) : QObject(parent) {
         emit statusUpdated(QString("JWST: %1 new observations").arg(newObservations.size()));
     });
 
+    connect(&m_network, &NetworkManager::errorOccurred, this, &Engine::globalError);
+
     connect(&m_network, &NetworkManager::errorOccurred, this, [this] (const QString& errorMessage) {
         emit statusUpdated(QString("Error: %1").arg(errorMessage));
     });

@@ -23,8 +23,9 @@ signals:
 
 private:
     QNetworkAccessManager* m_manager;
+    const QString m_jwstHOST = "api.jwstapi.com";
 
-    static QNetworkRequest buildRequest(const QUrl& url);
+    QNetworkRequest buildRequest(const QUrl& url) const;
 };
 
 

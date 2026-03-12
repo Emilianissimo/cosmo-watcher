@@ -38,7 +38,11 @@ void NetworkManager::fetchArxivLatest() {
     });
 
     connect(requestClient, &RequestClient::onError, this, [this, requestClient] (const QString& errorMsg) {
-        emit errorOccurred(errorMsg);
+        qWarning() << "ArXiv Network Error:" << errorMsg;
+
+        emit arxivDataReady(std::vector<ArticleDTO>{});
+        emit errorOccurred("ArXiv: " + errorMsg);
+
         requestClient->deleteLater();
     });
 
@@ -71,7 +75,11 @@ void NetworkManager::fetchJwstLatestObservations() {
     });
 
     connect(requestClient, &RequestClient::onError, this, [this, requestClient] (const QString& errorMsg) {
-        emit errorOccurred(errorMsg);
+        qWarning() << "JWST Network Error:" << errorMsg;
+
+        emit jwstDataReady(std::vector<JwstObservationDTO>{});
+        emit errorOccurred("JWST: " + errorMsg);
+
         requestClient->deleteLater();
     });
 

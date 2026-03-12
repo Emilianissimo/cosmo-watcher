@@ -9,7 +9,7 @@
 #include <vector>
 
 #include "../dto/ArticleDTO.h"
-#include "../dto/JwstObesrvationDTO.h"
+#include "../dto/JwstObservationDTO.h"
 
 
 class Parser {
