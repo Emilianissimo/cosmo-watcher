@@ -4,7 +4,27 @@
 
 #include "Engine.h"
 
+#include <qsettings.h>
+#include <QCoreApplication>
+
 Engine::Engine(QObject* parent) : QObject(parent) {
+    const QString configPath = QCoreApplication::applicationDirPath() + "/conf.ini";
+    QSettings settings(configPath, QSettings::IniFormat);
+
+    const QString jwstApiKey = settings.value("API/JWST_KEY", "").toString();
+
+    if (jwstApiKey.isEmpty() || jwstApiKey == "INSERT_YOUR_MAST_API_KEY_HERE") {
+        settings.setValue("API/JWST_KEY", "INSERT_YOUR_MAST_API_KEY_HERE");
+        settings.sync();
+
+        QTimer::singleShot(1000, this, [this]() {
+            emit globalError("API_KEY MISSING. CHECK CONF.INI");
+            emit statusUpdated("API_ERR: NO KEY");
+        });
+    } else {
+        m_network.setApiKey(jwstApiKey);
+    }
+
     m_heartbeatTimer.setInterval(HEARTBEAT_INTERNAL_MS);
     connect(&m_heartbeatTimer, &QTimer::timeout, this, &Engine::onHeartbeatTick);
 

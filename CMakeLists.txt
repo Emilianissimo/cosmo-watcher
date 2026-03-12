@@ -50,8 +50,8 @@ file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS
 )
 
 # To detach console log
-#add_executable(${PROJECT_NAME} WIN32 MACOSX_BUNDLE ${APP_SOURCES})
-add_executable(${PROJECT_NAME} ${APP_SOURCES})
+add_executable(${PROJECT_NAME} WIN32 ${APP_SOURCES})
+#add_executable(${PROJECT_NAME} ${APP_SOURCES})
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::Core

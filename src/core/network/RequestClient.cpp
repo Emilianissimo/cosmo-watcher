@@ -18,14 +18,9 @@ QNetworkRequest RequestClient::buildRequest(const QUrl& url) const
     request.setAttribute(QNetworkRequest::Http2AllowedAttribute, false);
     request.setRawHeader("Accept", "application/xml, application/json, */*");
 
-    if (url.host() == m_jwstHOST)
+    if (!m_jwstApiKey.isEmpty())
     {
-        if (const QString apiKey = qEnvironmentVariable("JWST_API_KEY"); !apiKey.isEmpty())
-        {
-            request.setRawHeader("X-API-KEY", apiKey.toUtf8());
-        } else {
-            qWarning() << "CRITICAL: JWST_API_KEY environment variable is not set!";
-        }
+        request.setRawHeader("X-API-KEY", m_jwstApiKey.toUtf8());
     }
     return request;
 }

@@ -15,6 +15,8 @@ public:
     explicit RequestClient(QNetworkAccessManager* manager, QObject* parent = nullptr);
     ~RequestClient() override = default;
 
+    void setApiKey(const QString& key) { m_jwstApiKey = key; }
+
     void get(const QUrl& url);
 
 signals:
@@ -26,6 +28,7 @@ private:
     const QString m_jwstHOST = "api.jwstapi.com";
 
     QNetworkRequest buildRequest(const QUrl& url) const;
+    QString m_jwstApiKey;
 };
 
 

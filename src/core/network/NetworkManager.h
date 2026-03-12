@@ -19,6 +19,8 @@ public:
     explicit NetworkManager(QObject* parent = nullptr);
     ~NetworkManager() override = default;
 
+    void setApiKey(const QString& key) { m_jwstApiKey = key; }
+
     void fetchArxivLatest();
     void fetchJwstLatestObservations();
 
@@ -31,6 +33,7 @@ private:
     QNetworkAccessManager m_manager;
     const QString m_arxivURL = "https://export.arxiv.org/api/";
     const QString m_jwstURL = "https://api.jwstapi.com/";
+    QString m_jwstApiKey;
 };
 
 #endif //COSMO_WATCHER_NETWORKMANAGER_H

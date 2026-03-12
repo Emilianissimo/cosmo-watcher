@@ -53,6 +53,7 @@ void NetworkManager::fetchJwstLatestObservations() {
     const QUrl url(m_jwstURL + "all/type/jpg?perPage=10&page=1");
 
     auto* requestClient = new RequestClient(&m_manager, this);
+    requestClient->setApiKey(m_jwstApiKey);
 
     connect(requestClient, &RequestClient::onSuccess, this, [this, requestClient] (const QByteArray& payload) {
         requestClient->deleteLater();
