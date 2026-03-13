@@ -1,0 +1,132 @@
+:root {
+  /* Базовая палитра (оставляем для совместимости) */
+  --bg-primary: #0d1117;
+  --bg-secondary: rgba(22, 27, 34, 0.8); /* Полупрозрачный для фона карт */
+  --text-main: #c9d1d9;
+  --text-muted: #8b949e;
+  --accent: #58a6ff;
+  --border: #30363d;
+  --success: #238636;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+
+  /* --- ГЛУБОКИЙ КОСМИЧЕСКИЙ ФОН --- */
+  /* 1. Базовый темный цвет */
+  background-color: #05070a;
+  /* 2. Космический градиент и "звезды" (через radial-gradient) */
+  background-image:
+          radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px), /* Маленькие яркие звезды */
+          radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px), /* Еще меньше звезд */
+          radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px), /* И еще */
+          radial-gradient(circle at 20% 20%, rgba(30, 50, 80, 0.3) 0%, transparent 40%), /* Синяя туманность */
+          radial-gradient(circle at 80% 80%, rgba(60, 30, 60, 0.2) 0%, transparent 50%); /* Фиолетовая туманность */
+  background-size: 550px 550px, 350px 350px, 250px 250px, 100% 100%, 100% 100%;
+  background-position: 0 0, 40px 60px, 130px 270px, 0 0, 0 0;
+  background-attachment: fixed; /* Фон не прокручивается */
+}
+
+.header {
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 1rem; /* Увеличили отступы для атмосферности */
+  text-align: center;
+  /* Прозрачный фон заголовка, чтобы виден был космос */
+  background: none;
+  position: relative;
+}
+
+/* Эффект свечения для заголовка */
+.hero-title {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -1.5px;
+  color: #fff; /* Чистый белый для заголовка */
+  text-shadow: 0 0 15px rgba(88, 166, 255, 0.7); /* Голубое свечение */
+}
+
+.container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  position: relative;
+  z-index: 1; /* Чтобы контент был поверх фона */
+}
+
+h1, h2, h3 { color: var(--accent); font-weight: 600; }
+.hero-subtitle { color: #a1aab5; font-size: 1.3rem; margin-bottom: 3rem; text-shadow: 0 0 5px rgba(0,0,0,0.5); }
+
+/* Кнопки */
+.btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; z-index: 2; position: relative;}
+.btn {
+  padding: 0.9rem 1.8rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+  font-size: 1.1rem;
+}
+.btn-primary {
+  background-color: var(--success);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 4px 15px rgba(35, 134, 54, 0.4);
+}
+.btn-primary:hover { background-color: #2ea043; box-shadow: 0 4px 20px rgba(35, 134, 54, 0.6); }
+.btn-secondary {
+  background-color: rgba(22, 27, 34, 0.7); /* Полупрозрачная кнопка */
+  color: var(--accent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(5px); /* Размытие фона за кнопкой */
+}
+.btn-secondary:hover { border-color: var(--accent); background-color: rgba(22, 27, 34, 0.9); }
+
+/* Карточки спецификаций */
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin: 4rem 0;
+}
+.spec-card {
+  background: var(--bg-secondary); /* Полупрозрачный фон */
+  border: 1px solid var(--border);
+  padding: 2rem;
+  border-radius: 10px;
+  backdrop-filter: blur(3px); /* Легкое размытие космоса за карточкой */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.spec-card h3 { margin-top: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+.spec-card p { color: var(--text-main); font-size: 0.95rem; }
+
+/* Блоки кода/терминала */
+pre {
+  background: rgba(0, 0, 0, 0.7); /* Сильно прозрачный черный */
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  backdrop-filter: blur(2px);
+}
+.code-comment { color: #8b949e; }
+.code-output { color: #7ee787; }
+
+footer {
+  text-align: center;
+  padding: 5rem 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  background: none;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+hr { border: 0; border-top: 1px solid var(--border); margin: 4rem 0; }

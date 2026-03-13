@@ -1,0 +1,3 @@
+{ "name":"CosmoWatcher - High-reliability C++/Qt client for deep space telemetry and imagery", "short_name":"CosmoWatcher",
+  "start_url":"/CosmoWatcher/", "display":"standalone",
+  "icons":[{"src":"./logo.png","sizes":"1024x1024","type":"image/png"}] }

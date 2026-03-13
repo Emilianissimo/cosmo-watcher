@@ -74,7 +74,7 @@ qt_add_qml_module(${PROJECT_NAME}
 
  qt_add_resources(${PROJECT_NAME} "images"
      PREFIX "/images"
-     FILES "assets/logo.png"
+     FILES "docs/logo.png"
  )
 
 if(MSVC)

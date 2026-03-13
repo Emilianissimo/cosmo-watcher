@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CosmoWatcher | Infrastructure-First Space Data Client</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <link rel="icon" href="./logo.png">
+</head>
+<body>
+
+<div class="header">
+  <div class="hero-title"><img src="./logo.png" width="200px" height="150px" style="object-fit: cover;"></div>
+  <div class="hero-title">CosmoWatcher v1.0</div>
+  <div class="hero-subtitle">High-reliability C++/Qt client for deep space telemetry and imagery.</div>
+  <div class="hero-subtitle">Get your free JWST API key first: <a target="_blank" href="https://jwstapi.com/">Find get my API key button</a></div>
+  <div class="btn-group">
+    <a target="_blank" href="https://github.com/Emilianissimo/cosmo-watcher/releases/download/v1.0/cosmowatcher_installer.exe" class="btn btn-primary">Download Installer (.exe)</a>
+    <a target="_blank" href="https://github.com/Emilianissimo/cosmo-watcher" class="btn btn-secondary">View Source Code</a>
+  </div>
+</div>
+
+<div class="container">
+  <h2>Design Philosophy</h2>
+  <p>CosmoWatcher is not just an app; it's a standalone system environment. Built with the <strong>AdequateAPI</strong> mindset, it focuses on behavior control, load handling, and environmental independence.
+    <br> Using <a target="_blank" href="https://arxiv.org/">ArXiv</a>&<a target="_blank" href="https://jwstapi.com/">JWST</a> APIs.</p>
+
+  <div class="specs-grid">
+    <div class="spec-card">
+      <h3><span>&#9881;</span> Isolated TLS Stack</h3>
+      <p>Bypasses unreliable system certs using an internal OpenSSL 3.x backend with manual CA bundle injection.</p>
+    </div>
+    <div class="spec-card">
+      <h3><span>&#128230;</span> Dependency Integrity</h3>
+      <p>Guaranteed rendering via direct <code>libjpeg-8</code> and <code>webp</code> linkage. No missing DLLs, no "black squares".</p>
+    </div>
+    <div class="spec-card">
+      <h3><span>&#128640;</span> Zero-Trust Deploy</h3>
+      <p>Installer-driven environment validation, including automated MSVC++ Runtime deployment.</p>
+    </div>
+  </div>
+
+  <h2>System Requirements & Stack</h2>
+  <p>Engineered for Windows 10/11 (x64).</p>
+  <pre><code><span class="code-comment">// Technical Specifications</span>
+Architecture: x86_64-w64-mingw32 (UCRT)
+Framework:    Qt 6.x / QML
+Crypto:       OpenSSL 3.x (Isolated)
+Build-Tool:   CMake / MSYS2 Toolchain</code></pre>
+
+  <h2>Quick Start</h2>
+  <ol>
+    <li>Download the <a target="_blank" href="https://github.com/Emilianissimo/cosmo-watcher/releases/download/v1.0/cosmowatcher_installer.exe">latest installer</a>.</li>
+    <li>Provide your <strong>MAST(JWST) API Key</strong> during the initialization phase.</li>
+    <li>The installer will verify your TLS chain and MSVC++ environment.</li>
+    <li>Launch <code>CosmoWatcher.exe</code> and start monitoring.</li>
+  </ol>
+
+  <h2>Project Status</h2>
+  <p>Stable release v1.0 is now available. This build includes the autonomous SSL patch and integrated image decoding libraries.</p>
+  <p><a target="_blank" href="https://github.com/Emilianissimo/cosmo-watcher/releases/tag/v1.0">&rarr; Read the full release notes on GitHub</a></p>
+</div>
+
+<footer>
+  <p>Developed by Emilian (Emil) Erofeevskiy (Emilianissimo)</p>
+  <p>Built for stability. Engineered for the void.</p>
+  <p><a target="_blank" href="https://emilerofeevskiy.com">emilerofeevskiy.com</a></p>
+</footer>
+
+</body>
+</html>
