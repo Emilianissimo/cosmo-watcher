@@ -9,6 +9,7 @@
 #include <QSystemTrayIcon>
 #include <QMenu>
 #include <QAction>
+#include <QFile>
 
 #include "core/Engine.h"
 #include "core/dto/ArticleDTO.h"
@@ -50,6 +51,24 @@ void initiate_tray_menu(QApplication &app, const QQmlApplicationEngine &qmlEngin
     trayIcon->show();
 }
 
+void initiate_ssl_setup()
+{
+    const QString appDir = QCoreApplication::applicationDirPath();
+    const QString certPath = appDir + "certs/cacert.pem";
+    qputenv("SSL_CERT_FILE", QFile::encodeName(certPath));
+
+    if (QFile certFile(certPath); certFile.open(QIODevice::ReadOnly))
+    {
+        const QList<QSslCertificate> certs = QSslCertificate::fromData(certFile.readAll());
+        QSslConfiguration config = QSslConfiguration::defaultConfiguration();
+        config.setCaCertificates(certs);
+        QSslConfiguration::setDefaultConfiguration(config);
+        qDebug() << "SYS_STATUS :: SSL CA Bundle loaded from resources. Certs:" << certs.size();
+    } else {
+        qCritical() << "SYS_CRITICAL :: Failed to load embedded SSL certificates!";
+    }
+}
+
 int main(int argc, char *argv[]) {
     qputenv("QT_QUICK_CONTROLS_STYLE", "Basic");
     QApplication app(argc, argv);
@@ -58,6 +77,8 @@ int main(int argc, char *argv[]) {
     // register custom DTO to share between threads
     qRegisterMetaType<std::vector<ArticleDTO>>("std::vector<ArticleDTO>");
     qRegisterMetaType<std::vector<JwstObservationDTO>>("std::vector<JwstObservationDTO>");
+
+    initiate_ssl_setup();
 
     Engine engine;
 
